@@ -1,0 +1,50 @@
+{
+  "name": "i18n-mcp-server",
+  "version": "1.0.0",
+  "description": "A translation and i18n management MCP server",
+  "server": {
+    "command": "node",
+    "args": ["dist/server.js"]
+  },
+  "tools": {
+    "listLanguages": {
+      "description": "List available languages",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "listKeys": {
+      "description": "List all translation keys and language maps",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    "translateMissing": {
+      "description": "Translate missing keys from one language to another",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sourceLang": { "type": "string" },
+          "targetLang": { "type": "string" }
+        },
+        "required": ["sourceLang", "targetLang"]
+      }
+    },
+    "updateTranslation": {
+      "description": "Update or insert a translation key for a language",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": { "type": "string" },
+          "key": { "type": "string" },
+          "value": { "type": "string" }
+        },
+        "required": ["lang", "key", "value"]
+      }
+    }
+  }
+}
